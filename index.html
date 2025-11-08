@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Amor Por Você</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #d97706;
+            --background: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text: #f5f5f5;
+            --text-muted: #b0b0b0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        .background { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+            background-color: var(--primary);
+        }
+        .blob-1 { width: 200px; height: 200px; top: 40px; left: 40px; animation: float 8s infinite; }
+        .blob-2 { width: 250px; height: 250px; bottom: 80px; right: 40px; animation: float 10s infinite 2s; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(30px, -30px); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        header { text-align: center; padding: 2rem 0; }
+        .header-title { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .heart { width: 28px; height: 28px; color: var(--primary); animation: bounce 1.5s infinite; }
+        h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; background: linear-gradient(135deg, var(--primary), #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem; }
+        .timer-section { padding: 3rem 0; display: flex; justify-content: center; }
+        .timer-card {
+            background: rgba(45, 45, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .timer-title { text-align: center; font-size: 1.5rem; font-weight: 600; color: var(--primary); margin-bottom: 2rem; }
+        .timer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .timer-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            border-radius: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        .timer-item:hover { border-color: rgba(217, 119, 6, 0.6); transform: translateY(-2px); }
+        .timer-value { font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .timer-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .timer-date { text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+        .gallery-section { padding: 3rem 0; }
+        .section-title { text-align: center; font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 2rem; }
+        .gallery-card {
+            background: rgba(45, 45, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .gallery-main { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+        .gallery-image { width: 100%; height: 100%; object-fit: cover; }
+        .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent); }
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(217, 119, 6, 0.8);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+        .gallery-nav:hover { background: var(--primary); transform: translateY(-50%) scale(1.1); }
+        .gallery-nav-prev { left: 1rem; }
+        .gallery-nav-next { right: 1rem; }
+        .gallery-counter {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+        .gallery-thumbnails { background: rgba(0, 0, 0, 0.3); padding: 1rem; border-top: 1px solid rgba(217, 119, 6, 0.2); display: flex; gap: 0.5rem; overflow-x: auto; }
+        .thumbnail {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 2px solid rgba(217, 119, 6, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+        .thumbnail.active { border-color: var(--primary); transform: scale(1.05); }
+        .message-section { padding: 3rem 0; display: flex; justify-content: center; }
+        .message-card {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.2), rgba(217, 119, 6, 0.1));
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .message-icon { width: 50px; height: 50px; margin: 0 auto 1rem; color: var(--primary); animation: pulse 2s infinite; }
+        .message-title { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem; }
+        .message-text { color: var(--text); margin-bottom: 1rem; line-height: 1.8; }
+        .message-highlight { color: var(--primary); font-weight: 600; }
+        footer { text-align: center; padding: 2rem 0; border-top: 1px solid rgba(217, 119, 6, 0.2); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            .timer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🎵 MÚSICA DE FUNDO -->
+<audio id="bgm" autoplay loop muted>
+    <source src="chuva.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <svg class="heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <h1>Meu Amor Por Você</h1>
+                <svg class="heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+            </div>
+            <p class="subtitle">Cada momento contigo é especial</p>
+        </header>
+
+        <section class="timer-section">
+            <div class="timer-card">
+                <h2 class="timer-title">Tempo Juntos</h2>
+                <div class="timer-grid">
+                    <div class="timer-item">
+                        <div class="timer-value" id="days">0</div>
+                        <div class="timer-label">Dias</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-value" id="hours">0</div>
+                        <div class="timer-label">Horas</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-value" id="minutes">0</div>
+                        <div class="timer-label">Minutos</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-value" id="seconds">0</div>
+                        <div class="timer-label">Segundos</div>
+                    </div>
+                </div>
+                <p class="timer-date">Desde 08 de Setembro de 2024</p>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h2 class="section-title">Nossos Momentos Especiais</h2>
+            <div class="gallery-card">
+                <div class="gallery-main">
+                    <img id="mainImage" class="gallery-image" src="" alt="Foto">
+                    <div class="gallery-overlay"></div>
+                    <button class="gallery-nav gallery-nav-prev" onclick="previousPhoto()">❮</button>
+                    <button class="gallery-nav gallery-nav-next" onclick="nextPhoto()">❯</button>
+                    <div class="gallery-counter">
+                        <span id="photoCounter">1</span> / <span id="photoTotal">8</span>
+                    </div>
+                </div>
+                <div class="gallery-thumbnails" id="thumbnails"></div>
+            </div>
+        </section>
+
+        <section class="message-section">
+            <div class="message-card">
+                <svg class="message-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <h3 class="message-title">Você é Meu Tudo</h3>
+                <p class="message-text">
+                    Cada dia ao seu lado é um presente. Seu sorriso ilumina meus dias, seu abraço aquece meu coração, e sua presença torna tudo melhor. Obrigado por ser exatamente quem você é.
+                </p>
+                <p class="message-text message-highlight">
+                    Te amo mais a cada segundo que passa.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Feito com ❤️ para você</p>
+    </footer>
+
+    <script>
+        const photos = ['1.jpeg', '2.jpeg', '3.jpeg', '4.jpeg', '5.jpeg', '6.jpeg', '7.jpeg', '8.jpeg'];
+        let currentIndex = 0;
+
+        function updateTimer() {
+            const start = new Date('2024-09-08').getTime();
+            const now = new Date().getTime();
+            const diff = now - start;
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        function updateGallery() {
+            document.getElementById('mainImage').src = photos[currentIndex];
+            document.getElementById('photoCounter').textContent = currentIndex + 1;
+            document.getElementById('photoTotal').textContent = photos.length;
+            document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function nextPhoto() { currentIndex = (currentIndex + 1) % photos.length; updateGallery(); }
+        function previousPhoto() { currentIndex = (currentIndex - 1 + photos.length) % photos.length; updateGallery(); }
+
+        window.addEventListener('load', () => {
+            updateTimer();
+            setInterval(updateTimer, 1000);
+
+            photos.forEach((photo, i) => {
+                const thumb = document.createElement('div');
+                thumb.className = 'thumbnail';
+                thumb.innerHTML = `<img src="${photo}" alt="Foto ${i + 1}">`;
+                thumb.onclick = () => { currentIndex = i; updateGallery(); };
+                document.getElementById('thumbnails').appendChild(thumb);
+            });
+
+            updateGallery();
+        });
+
+        // 🔊 Ativa o som após a página carregar
+        setTimeout(() => {
+            const bgm = document.getElementById("bgm");
+            bgm.muted = false;
+        }, 1200);
+    </script>
+
+</body>
+</html>
